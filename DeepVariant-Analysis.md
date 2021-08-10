@@ -83,4 +83,4 @@ All the number of examples is from the current version of **r1.1** of DeepVarian
 * 2 Samples of HG004 - [NA24149](https://www.coriell.org/0/Sections/Search/Sample_Detail.aspx?Ref=NA24149&Product=DNA)
 * 1 Samples of HG005 - [NA24631](https://www.coriell.org/0/Sections/Search/Sample_Detail.aspx?Ref=NA24631&Product=DNA)
 
-## Deep Variant Overview,Technical Improvements in DeepVariant v1.0,Training a Hybrid model by Google
+## Deep Variant Overview,Technical Improvements in DeepVariant v1.0 and Training a Hybrid model by Google
