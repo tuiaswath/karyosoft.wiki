@@ -89,3 +89,9 @@ All the number of examples is from the current version of **r1.1** of DeepVarian
 ## Training Data
 The [Genome in a Bottle](https://www.nist.gov/programs-projects/genome-bottle) consortium from the [National Institute of Standards and Technology (NIST)](https://www.nist.gov/) creates gold-standard samples with known variants covering the regions of the genome. These are used as labels to train DeepVariant. Using long-read technologies the Genome in a Bottle expanded the set of confident variants, increasing the regions described by the standard set from 85% of the genome to 92% of it.
 
+[Data Directory of Genome in a Bottle](https://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/)
+
+### Human Genome Data
+&nbsp;&nbsp;&nbsp;&nbsp;[AshkenazimTrio](https://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/data/AshkenazimTrio/)
+&nbsp;&nbsp;&nbsp;&nbsp;[ChineseTrio](https://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/data/ChineseTrio/)
+&nbsp;&nbsp;&nbsp;&nbsp;[NA12878](https://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/data/NA12878/)
