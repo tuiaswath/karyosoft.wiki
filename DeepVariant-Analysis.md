@@ -83,4 +83,9 @@ All the number of examples is from the current version of **r1.1** of DeepVarian
 * 2 Samples of HG004 - [NA24149](https://www.coriell.org/0/Sections/Search/Sample_Detail.aspx?Ref=NA24149&Product=DNA)
 * 1 Samples of HG005 - [NA24631](https://www.coriell.org/0/Sections/Search/Sample_Detail.aspx?Ref=NA24631&Product=DNA)
 
-## Deep Variant Overview,Technical Improvements in DeepVariant v1.0 and Training a Hybrid model by Google
+## Blog by Google
+[Technical Improvements in DeepVariant v1.0 and Training a Hybrid model](https://ai.googleblog.com/2020/09/improving-accuracy-of-genomic-analysis.html)
+
+##Training Data
+The [Genome in a Bottle](https://www.nist.gov/programs-projects/genome-bottle) consortium from the [National Institute of Standards and Technology (NIST)](https://www.nist.gov/) creates gold-standard samples with known variants covering the regions of the genome. These are used as labels to train DeepVariant. Using long-read technologies the Genome in a Bottle expanded the set of confident variants, increasing the regions described by the standard set from 85% of the genome to 92% of it.
+
