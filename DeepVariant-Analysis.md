@@ -92,6 +92,8 @@ The [Genome in a Bottle](https://www.nist.gov/programs-projects/genome-bottle) c
 [Data Directory of Genome in a Bottle](https://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/)
 
 ### Human Genome Data
-&nbsp;&nbsp;&nbsp;&nbsp;[AshkenazimTrio](https://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/data/AshkenazimTrio/)
-&nbsp;&nbsp;&nbsp;&nbsp;[ChineseTrio](https://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/data/ChineseTrio/)
-&nbsp;&nbsp;&nbsp;&nbsp;[NA12878](https://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/data/NA12878/)
+* [AshkenazimTrio](https://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/data/AshkenazimTrio/)
+* [ChineseTrio](https://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/data/ChineseTrio/)
+* [NA12878](https://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/data/NA12878/)
+
+The Vcf files that is used to train the deepvariant model is located inside the folders mentioned above.
