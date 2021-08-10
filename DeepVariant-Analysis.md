@@ -26,6 +26,10 @@
 * postprocess_variants reads all of the output TFRecord files from call_variants, sorts them, combines multi-allelic records, and writes out a VCF file
 * When gVCF output is requested, it also outputs a gVCF file which merges the VCF with the non-variant sites
 
+![DeepVariant Variant Calling Flowchart](https://github.com/tuiaswath/karyosoft/blob/main/DeepVariant%20Variant%20Calling%20Flowchart.png)
+
+***
+
 **Example command for Variant Calling using DeepVariant**
 
 ```
