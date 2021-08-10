@@ -83,17 +83,46 @@ All the number of examples is from the current version of **r1.1** of DeepVarian
 * 2 Samples of HG004 - [NA24149](https://www.coriell.org/0/Sections/Search/Sample_Detail.aspx?Ref=NA24149&Product=DNA)
 * 1 Samples of HG005 - [NA24631](https://www.coriell.org/0/Sections/Search/Sample_Detail.aspx?Ref=NA24631&Product=DNA)
 
-## Blog by Google
-[Technical Improvements in DeepVariant v1.0 and Training a Hybrid model](https://ai.googleblog.com/2020/09/improving-accuracy-of-genomic-analysis.html)
-
 ## Training Data
 The [Genome in a Bottle](https://www.nist.gov/programs-projects/genome-bottle) consortium from the [National Institute of Standards and Technology (NIST)](https://www.nist.gov/) creates gold-standard samples with known variants covering the regions of the genome. These are used as labels to train DeepVariant. Using long-read technologies the Genome in a Bottle expanded the set of confident variants, increasing the regions described by the standard set from 85% of the genome to 92% of it.
 
 [Data Directory of Genome in a Bottle](https://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/)
 
 ### Human Genome Data
+
+The VCF files that is used to train the DeepVariant model is located inside the folders mentioned below
+
 * [AshkenazimTrio](https://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/data/AshkenazimTrio/)
 * [ChineseTrio](https://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/data/ChineseTrio/)
 * [NA12878](https://ftp-trace.ncbi.nlm.nih.gov/giab/ftp/data/NA12878/)
 
-The Vcf files that is used to train the deepvariant model is located inside the folders mentioned above.
+**INFO Fields in the Base Truth VCF files of DeepVariant**
+
+* **datasets**: Number of different datasets for which at least one callset called this genotype, whether filtered or not
+* **datasetnames**: Names of datasets for which at least one callset called this genotype, whether filtered or not
+* **datasetsmissingcall**: Names of datasets that are missing a call or have an incorrect call at this location, and the high-confidence call is a variant
+* **callsets**: Number of different callsets that called this genotype, whether filtered or not.
+* **callsetnames**: Names of callsets that called this genotype, whether filtered or not.
+* **varType**: Type of variant.
+* **filt**: List of callsets that had this call filtered.
+* **callable**: List of callsets that had this call in a region with low coverage of high MQ reads.
+* **difficultregion**: List of difficult region bed files containing this call.
+* **arbitrated**: TRUE if callsets had discordant calls so that arbitration was needed.
+* **callsetwiththisuniqgenopassing**: Callset that uniquely calls the PASSing genotype in GT when 2+ PASSing callsets support a different genotype.
+* **callsetwithotheruniqgenopassing**: Callset that uniquely calls a PASSing genotype different from GT when 2+ PASSing callsets support the genotype in GT.
+
+**Example Variant Call**
+
+
+```
+#CHROM  POS     ID      REF     ALT     QUAL    FILTER  INFO    FORMAT  HG002
+chr1    602113  .       T       TGCCCA  50      PASS    platforms=3;platformnames=PacBio,10X,Illumina;datasets=3;datasetnames=CCS15kb_20kb,10XChromiumLR,HiSeq250x250;callsets=4;callsetnames=CCS15kb_20kbDV,CCS15kb_20kbGATK4,10XLRGATK,HiSeq250x250Sentieon;datasetsmissingcall=HiSeqPE300x,CGnormal,HiSeq250x250,HiSeqMatePair,IonExome,SolidSE75bp;callable=CS_CCS15kb_20kbDV_callable,CS_CCS15kb_20kbGATK4_callable;filt=CS_HiSeqPE300xSentieon_filt,CS_HiSeqPE300xfreebayes_filt,CS_HiSeq250x250Sentieon_filt,CS_HiSeq250x250freebayes_filt,CS_HiSeqMatePairfreebayes_filt;difficultregion=AJtrio-HG002.hg38.300x.bam.bilkentuniv.072319.dups,hg38.segdups_sorted_merged,lowmappabilityall        GT:PS:DP:ADALL:AD:GQ    1/1:.:93:2,56:2,38:99
+```
+
+**References**
+
+[Technical Improvements in DeepVariant v1.0 and Training a Hybrid model](https://ai.googleblog.com/2020/09/improving-accuracy-of-genomic-analysis.html)
+
+ 
+
+
