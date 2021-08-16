@@ -46,3 +46,17 @@
 ### 7.Pull docker Image(Optional)
     docker pull google/deepvariant:1.1.0
 * This step is optional because in the next step when we run the deep variant command,the docker image of the google deep variant will be pulled automatically.
+
+### 8.Deep Variant Command for Variant Calling
+    BIN_VERSION="1.1.0" 
+    sudo docker run  
+    -v "/mnt/disks/snpvariant/deepvariant/input":"/input"  
+    -v "/mnt/disks/snpvariant/deepvariant/output":"/output"  
+    google/deepvariant:"${BIN_VERSION}" /opt/deepvariant/bin/run_deepvariant  
+    --model_type=WGS  
+    --ref=/input/GRCh38.fasta  
+    --reads=/input/SRR098401.bam  
+    --output_vcf=/output/output.vcf.gz  
+    --output_gvcf=/output/output.g.vcf.gz  
+    --intermediate_results_dir /output/intermediate_results_dir  
+    --num_shards=12 
