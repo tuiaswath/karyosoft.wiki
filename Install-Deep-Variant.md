@@ -45,7 +45,7 @@
 
 ### 7.Pull docker Image(Optional)
     docker pull google/deepvariant:1.1.0
-* This step is optional because in the next step when we run the deep variant command,the docker image of the google deep variant will be pulled automatically.
+* This step is optional because in the "Deep Variant Command for Variant Calling" step when we run the deep variant command,the docker image of the google deep variant will be pulled automatically.
 
 # Steps to run Deep Variant
 ## 8.Creating a Conda environment 
