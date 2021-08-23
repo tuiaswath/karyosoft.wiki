@@ -48,11 +48,11 @@
 * This step is optional because in the "Deep Variant Command for Variant Calling" step when we run the deep variant command,the docker image of the google deep variant will be pulled automatically.
 
 # Steps to run Deep Variant
-## 8.Creating a Conda environment 
+### 8.Creating a Conda environment 
 
       conda create -n genomics 
 
-## 9.Installing necessary packages 
+### 9.Installing necessary packages 
 
       conda install -c bioconda bedtools 
       conda install -c bioconda picard 
@@ -60,54 +60,52 @@
       conda install -c bioconda gatk4 
       conda install -c bioconda snpeff 
 
-## 10.Downloading Human Reference Sequence 
+### 10.Downloading Human Reference Sequence 
 
       wget ftp://ftp.ncbi.nlm.nih.gov/refseq/H_sapiens/annotation/GRCh38_latest/refseq_identifiers/GRCh38_latest_genomic.fna.gz 
 
-## 10.1.Unzip GRCh38_latest_genomic.fna.gz 
+### 10.1.Unzip GRCh38_latest_genomic.fna.gz 
 
       gzip -d GRCh38_latest_genomic.fna.gz 
       cp GGRCh38_latest_genomic.fna GRCh38.fa 
 
-## 10.2.Create Sequence Dictionary for reference file 
+### 10.2.Create Sequence Dictionary for reference file 
 
       samtools faidx GRCh38.fa
       picard CreateSequenceDictionary R=GRCh38.fa O=GRCh38.dict
 
-## 11.Human Reference Index Creation 
+### 11.Human Reference Index Creation 
 
       bwa index -p grch38bwaidx -a bwtsw GRCh38_latest_genomic.fna
 
-## 12.Downloading Sample Fastq from SRA Database 
+### 12.Downloading Sample Fastq from SRA Database 
 
       fasterq-dump --split-files SRR098401 
 
-## 13.Trimming Adapter and low-quality Sequence of Samples 
+### 13.Trimming Adapter and low-quality Sequence of Samples 
 
       mkdir -p variant_calling/trimmed_seq
       trim_galore --paired SRR098401_1.fastq SRR098401_2.fastq --quality 30 --fastqc --length 30 --output_dir variant_calling/trimmed_seq/
 
-## 14.Read group adding and Alignment to Reference 
+### 14.Read group adding and Alignment to Reference 
 
      bwa mem -t 16 -M -R '@RG\tID:sample_1\tLB:sample_1\tPL:ILLUMINA\tPM:HISEQ\tSM:sample_1' grch38bwaidx 
      variant_calling/trimmed_seq/SRR098401_1_val_1.fq variant_calling/trimmed_seq/SRR098401_2_val_2.fq > SRR098401-aligned.sam 
 
-## 15.Converting Sam alignment to Bam and Sorting 
+### 15.Converting Sam alignment to Bam and Sorting 
 
      samtools view -bS SRR098401-aligned.sam | samtools sort - SRR098401-sorted.bam 
 
-## 16.Mark Duplicates + Sort 
+### 16.Mark Duplicates + Sort 
 
      picard MarkDuplicates \ 
      I= SRR098401-sorted.bam.bam \ 
      O= SRR098401-de_duplicates.bam\ 
      M= SRR098401_dup_metrics.txt 
 
-## 17.Index Bam file 
+### 17.Index Bam file 
 
      samtools index SRR098401-de_duplicates.bam 
-
-
 
 ### 18.Deep Variant Command for Variant Calling
     BIN_VERSION="1.1.0" 
@@ -122,3 +120,35 @@
     --output_gvcf=/output/output.g.vcf.gz  
     --intermediate_results_dir /output/intermediate_results_dir  
     --num_shards=12 
+
+# 23 Build snpEff database 
+  
+### 23.1  Download Gff3 file
+      wget ftp://ftp.ncbi.nlm.nih.gov/refseq/H_sapiens/annotation/GRCh38_latest/refseq_identifiers/GRCh38_latest_genomic.gff.gz
+
+### 23.2 Unzip file and change as genes.gff file
+
+      gzip -d GRCh38_latest_genomic.gff.gz
+      cp GRCh38_latest_genomic.gff genes.gff
+
+### 23.3 Change Reference fa file name as sequences.fa
+
+      cp GRCh38.fa sequences.fa
+
+### 23.4 Build DB for Annotation 
+* Note : Get snpEff.config from conda environment or from git hub 
+* Note : data location can be changed in snpEff.config 
+	  
+      scp -r C:\Users\Mithun\Downloads\snpEff\snpEff.config ubuntu@18.221.144.141:/mnt/disks/snpvariant
+
+      mkdir -p deepvariant/mygenome
+      cd deepvariant/mygenome
+      cp genes.gff deepvariant/mygenome
+      cp sequences.fa deepvariant/mygenome
+      cp snpEff.config deepvariant
+
+      snpEff build -Xmx32G -c snpEff.config -gff3 -v mygenome
+
+### 24. Annotate and Predict Effects
+  ```
+      snpEff -Xmx32G -v mygenome output.vcf > final_annotated_output.vcf
