@@ -50,7 +50,7 @@
 ### 6.4 Check the docker version 
     docker-compose --version
 
-#Changing the location of Docker:
+# Changing the location of Docker:
 
 ### 7.Stop Docker Service
     sudo systemctl stop docker
@@ -60,7 +60,7 @@
 
 ### 9.Create this file /etc/docker/daemon.json and write these into:
     { 
-   "graph": "/mnt/disks/docker/" 
+      "graph": "/mnt/disks/docker/" 
     }
 ### 10.Copy Existing Docker Data
     sudo rsync -aP /var/lib/docker/ /mnt/disks/docker/
