@@ -102,7 +102,6 @@ As of 05/12/2022 The latest version is *100.5.2*
     cd /mnt/disks/
     curl https://fastdl.mongodb.org/tools/db/mongodb-database-tools-ubuntu2004-x86_64-100.5.2.tgz -o mongodb-database-tools.tgz && tar zxvf mongodb-database-tools.tgz
     mv mongodb-database-tools-* mongodb-database-tools
-    rm mongodb-database-tools.tgz
 
 #### 14.2 Copy the `mongoimport` file to the the following folder
 
@@ -112,6 +111,9 @@ As of 05/12/2022 The latest version is *100.5.2*
 
     sudo chmod +x ./variantmining/api/scripts/mongoimport
 
+#### 14.4 Remove the unnecessary files
+    rm mongodb-database-tools.tgz
+    rm mongodb-database-tools
 
 ### 15. Verify the configured path of the mongoimport and other scripts in the follow files
 
