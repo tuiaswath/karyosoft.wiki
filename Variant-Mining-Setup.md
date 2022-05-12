@@ -53,7 +53,10 @@
 ### 8. Verify if above command succeeded. The following command will yield no output only if Docker service is stopped:
     sudo ps aux | grep -i docker | grep -v grep
 
-### 9. Create this file /etc/docker/daemon.json and write these into:
+### 9. Create this file /etc/docker/daemon.json
+
+    sudo nano /etc/docker/daemon.json
+
     { 
       "graph": "/mnt/disks/docker/" 
     }
@@ -90,18 +93,24 @@
 #### 13.1 Check and change the API URL to current IP address of the VM
     APIURL: "http://XX.XX.XX.XX/"
 
-### 14. Download the latest "MongoDB Database Tools" from the MongoDB website
-    https://www.mongodb.com/try/download/database-tools
+### 14. Download and extract the latest "MongoDB Database Tools" from the MongoDB website.
 
-#### 14.1 Extract the downloaded file
+As of 05/12/2022 The latest version is *100.5.2*
+
+#### 14.1 Download the latest archive and extact it to folder outside the repo location.
+
+    cd /mnt/disks/
+    curl https://fastdl.mongodb.org/tools/db/mongodb-database-tools-ubuntu2004-x86_64-100.5.2.tgz -o mongodb-database-tools.tgz && tar zxvf mongodb-database-tools.tgz
+    mv mongodb-database-tools-* mongodb-database-tools
+    rm mongodb-database-tools.tgz
 
 #### 14.2 Copy the `mongoimport` file to the the following folder
 
-    sudo cp mongdb-database-tools-*/bin/mongoimport ./api/scripts/mongoimport
+    sudo cp mongodb-database-tools/bin/mongoimport ./variantmining/api/scripts/mongoimport
 
 #### 14.3 Check and add execution permission for the copied mongoimport file
 
-    sudo chmod +x ./api/scripts/mongoimport
+    sudo chmod +x ./variantmining/api/scripts/mongoimport
 
 
 ### 15. Verify the configured path of the mongoimport and other scripts in the follow files
