@@ -117,7 +117,7 @@ As of 05/12/2022 The latest version is *100.5.2*
 
 ### 15. Verify the configured path of the mongoimport and other scripts in the follow files
 
-* varaintmining/api/scripts/VCFtoJSON.py
+* variantmining/api/scripts/VCFtoJSON.py
 
     ```
     snpsLoaderScript = "./scripts/loadSNPSToMongo.sh"
@@ -128,21 +128,21 @@ As of 05/12/2022 The latest version is *100.5.2*
     ```
 
 
-* varaintmining/api/scripts/loadSNPSToMongo.sh
+* variantmining/api/scripts/loadSNPSToMongo.sh
 
     ```
     /api/scripts/mongoimport --uri`
     ```
 
 
-* varaintmining/api/scripts/loadIndelsToMongo.sh
+* variantmining/api/scripts/loadIndelsToMongo.sh
 
     ```
     /api/scripts/mongoimport --uri
     ```
 
 
-* varaintmining/api/scripts/loadFiltersToMongo.sh
+* variantmining/api/scripts/loadFiltersToMongo.sh
 
     ```
     /api/scripts/mongoimport --uri
