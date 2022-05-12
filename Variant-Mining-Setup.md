@@ -30,7 +30,7 @@
     
 #### 6.1. Install curl if it is not yet installed  
     sudo apt-get update 
-    sudo apt-get curl 
+    sudo apt install curl 
 
 #### 6.2. Download docker-compose into the system Path location 
     sudo curl -L "https://github.com/docker/compose/releases/download/v2.5.0/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose 
