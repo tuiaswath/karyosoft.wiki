@@ -35,11 +35,14 @@
 #### 6.2. Download docker-compose into the system Path location 
     sudo curl -L "https://github.com/docker/compose/releases/download/v2.5.0/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose 
 
-#### 6.3. Add execution permission to the docker-compose executable and change owner to the local user 
+#### 6.3. Add execution permission to the docker-compose executable and change owner to the local user
+    sudo chmod +x /usr/local/bin/docker-compose
+
+#### 6.4 Change the owner of the docker socket and executable
     sudo usermod -aG docker ubuntu 
     sudo chown ubuntu:ubuntu /var/run/docker.sock 
 
-#### 6.4. Check the docker version 
+#### 6.5. Check the docker-compose version 
     docker-compose --version
 
 ## Changing the location of Docker's Data directory
