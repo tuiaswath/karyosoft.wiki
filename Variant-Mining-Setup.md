@@ -113,7 +113,7 @@ As of 05/12/2022 The latest version is *100.5.2*
 
 #### 14.4 Remove the unnecessary files
     rm mongodb-database-tools.tgz
-    rm mongodb-database-tools
+    rm -r mongodb-database-tools
 
 ### 15. Verify the configured path of the mongoimport and other scripts in the follow files
 
