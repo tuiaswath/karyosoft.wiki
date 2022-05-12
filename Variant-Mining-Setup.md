@@ -105,23 +105,35 @@
 
 * varaintmining/api/scripts/VCFtoJSON.py
 
+    ```
     snpsLoaderScript = "./scripts/loadSNPSToMongo.sh"
     indelsLoaderScript = "./scripts/loadIndelsToMongo.sh"
     filterLoaderScript = "./scripts/loadFiltersToMongo.sh"
     JSONGeneratorScript = "./scripts/VCFtoJSONGenerator.py"
     FilterJSONGeneratorScript = "./scripts/FilterJSONGenerator.py"
+    ```
+
 
 * varaintmining/api/scripts/loadSNPSToMongo.sh
 
-    /api/scripts/mongoimport --uri
+    ```
+    /api/scripts/mongoimport --uri`
+    ```
+
 
 * varaintmining/api/scripts/loadIndelsToMongo.sh
 
+    ```
     /api/scripts/mongoimport --uri
+    ```
+
 
 * varaintmining/api/scripts/loadFiltersToMongo.sh
 
+    ```
     /api/scripts/mongoimport --uri
+    ```
+
 
 ### 16. Build the application
 
